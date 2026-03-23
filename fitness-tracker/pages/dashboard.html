@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitPulse – Dashboard</title>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/dashboard.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">FIT<span>PULSE</span></div>
+
+      <nav class="sidebar-nav">
+        <div class="section-title">Main</div>
+        <button class="nav-item active" onclick="showSection('dashboard', this)">
+          <span class="nav-icon">🏠</span> Dashboard
+        </button>
+        <button class="nav-item" onclick="showSection('workouts', this)">
+          <span class="nav-icon">💪</span> Workouts
+        </button>
+        <button class="nav-item" onclick="showSection('nutrition', this)">
+          <span class="nav-icon">🥗</span> Nutrition
+        </button>
+        <button class="nav-item" onclick="showSection('progress', this)">
+          <span class="nav-icon">📈</span> Progress
+        </button>
+
+        <div class="section-title" style="margin-top:12px;">Personal</div>
+        <button class="nav-item" onclick="showSection('goals', this)">
+          <span class="nav-icon">🎯</span> Goals
+        </button>
+        <button class="nav-item" onclick="showSection('schedule', this)">
+          <span class="nav-icon">📅</span> Schedule
+        </button>
+        <button class="nav-item" onclick="showSection('settings', this)">
+          <span class="nav-icon">⚙️</span> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">AJ</div>
+        <div class="user-info">
+          <div class="name" id="sidebarName">Alex Johnson</div>
+          <div class="role">Intermediate · 3mo streak 🔥</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+          <div class="topbar-title">
+            <h1 id="pageTitle">DASHBOARD</h1>
+            <p id="pageSubtitle">Good morning, Alex 👋 You're on a 3-day streak!</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-date" id="todayDate"></span>
+          <button class="btn-solid" onclick="openLogModal()">+ Log Workout</button>
+        </div>
+      </div>
+
+      <!-- SECTIONS -->
+
+      <!-- Dashboard Section -->
+      <div id="section-dashboard">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="sc-icon">🔥</div>
+            <div class="sc-value" style="color:var(--accent2)">1,840</div>
+            <div class="sc-label">Calories Burned</div>
+            <div class="sc-change up">↑ 12% vs last week</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">⏱</div>
+            <div class="sc-value" style="color:var(--accent)">4h 20m</div>
+            <div class="sc-label">Total Workout Time</div>
+            <div class="sc-change up">↑ 8% vs last week</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">💪</div>
+            <div class="sc-value" style="color:#c084fc">5</div>
+            <div class="sc-label">Workouts This Week</div>
+            <div class="sc-change down">↓ 1 vs last week</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon">🎯</div>
+            <div class="sc-value" style="color:var(--success)">78%</div>
+            <div class="sc-label">Goals Completed</div>
+            <div class="sc-change up">↑ 5% vs last week</div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <!-- Activity Chart -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Weekly Activity</h3>
+              <span class="card-badge">This Week</span>
+            </div>
+            <div class="chart-area" id="activityChart"></div>
+          </div>
+
+          <!-- Goals -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Goal Progress</h3>
+              <span style="font-size:12px; color:var(--text-secondary);">3 of 4 on track</span>
+            </div>
+            <div class="goals-list">
+              <div class="goal-item">
+                <div class="goal-top"><span class="goal-name">Weekly Workouts (5)</span><span class="goal-pct">80%</span></div>
+                <div class="goal-bar"><div class="goal-fill" style="width:80%"></div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-top"><span class="goal-name">Calories Burned (2000)</span><span class="goal-pct">92%</span></div>
+                <div class="goal-bar"><div class="goal-fill orange" style="width:92%"></div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-top"><span class="goal-name">Run 20km</span><span class="goal-pct">55%</span></div>
+                <div class="goal-bar"><div class="goal-fill" style="width:55%; background:var(--accent2)"></div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-top"><span class="goal-name">Strength PR</span><span class="goal-pct">100%</span></div>
+                <div class="goal-bar"><div class="goal-fill green" style="width:100%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Workouts -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Workouts</h3>
+            <button class="btn-outline" style="padding:6px 14px; font-size:12px;">View All</button>
+          </div>
+          <table class="workout-table">
+            <thead>
+              <tr>
+                <th>Workout</th>
+                <th>Type</th>
+                <th>Duration</th>
+                <th>Calories</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Upper Body Blast</strong></td>
+                <td><span class="tag strength">Strength</span></td>
+                <td>52 min</td>
+                <td>380 kcal</td>
+                <td>Today</td>
+                <td><span class="dot-green"></span>Done</td>
+              </tr>
+              <tr>
+                <td><strong>Morning Run 5K</strong></td>
+                <td><span class="tag cardio">Cardio</span></td>
+                <td>28 min</td>
+                <td>310 kcal</td>
+                <td>Yesterday</td>
+                <td><span class="dot-green"></span>Done</td>
+              </tr>
+              <tr>
+                <td><strong>Power Yoga</strong></td>
+                <td><span class="tag yoga">Yoga</span></td>
+                <td>45 min</td>
+                <td>220 kcal</td>
+                <td>Mon, Jul 7</td>
+                <td><span class="dot-green"></span>Done</td>
+              </tr>
+              <tr>
+                <td><strong>HIIT Circuit</strong></td>
+                <td><span class="tag cardio">Cardio</span></td>
+                <td>30 min</td>
+                <td>420 kcal</td>
+                <td>Sun, Jul 6</td>
+                <td><span class="dot-green"></span>Done</td>
+              </tr>
+              <tr>
+                <td><strong>Leg Day</strong></td>
+                <td><span class="tag strength">Strength</span></td>
+                <td>60 min</td>
+                <td>450 kcal</td>
+                <td>Sat, Jul 5</td>
+                <td><span class="dot-green"></span>Done</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Workouts Section -->
+      <div id="section-workouts" style="display:none;">
+        <div class="stats-row">
+          <div class="stat-card"><div class="sc-icon">🏋️</div><div class="sc-value" style="color:var(--accent)">127</div><div class="sc-label">Total Workouts</div></div>
+          <div class="stat-card"><div class="sc-icon">⏱</div><div class="sc-value" style="color:var(--accent2)">94h</div><div class="sc-label">Hours Trained</div></div>
+          <div class="stat-card"><div class="sc-icon">🔥</div><div class="sc-value" style="color:#c084fc">48K</div><div class="sc-label">Total Calories</div></div>
+          <div class="stat-card"><div class="sc-icon">📅</div><div class="sc-value" style="color:var(--success)">21</div><div class="sc-label">Day Streak</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Exercise Library</h3><button class="btn-solid" onclick="openLogModal()">+ Add Workout</button></div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-top:8px;">
+            <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:18px;">
+              <div style="font-size:28px;margin-bottom:10px;">🏃</div>
+              <div style="font-weight:600;margin-bottom:4px;">Running</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Cardio · Outdoor/Treadmill</div>
+            </div>
+            <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:18px;">
+              <div style="font-size:28px;margin-bottom:10px;">🏋️</div>
+              <div style="font-weight:600;margin-bottom:4px;">Weight Training</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Strength · Gym</div>
+            </div>
+            <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:18px;">
+              <div style="font-size:28px;margin-bottom:10px;">🚴</div>
+              <div style="font-weight:600;margin-bottom:4px;">Cycling</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Cardio · Bike</div>
+            </div>
+            <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:18px;">
+              <div style="font-size:28px;margin-bottom:10px;">🧘</div>
+              <div style="font-weight:600;margin-bottom:4px;">Yoga</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Flexibility · Home</div>
+            </div>
+            <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:18px;">
+              <div style="font-size:28px;margin-bottom:10px;">🏊</div>
+              <div style="font-weight:600;margin-bottom:4px;">Swimming</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Cardio · Pool</div>
+            </div>
+            <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:18px;">
+              <div style="font-size:28px;margin-bottom:10px;">⚡</div>
+              <div style="font-weight:600;margin-bottom:4px;">HIIT</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Cardio · High Intensity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nutrition Section -->
+      <div id="section-nutrition" style="display:none;">
+        <div class="stats-row">
+          <div class="stat-card"><div class="sc-icon">🍎</div><div class="sc-value" style="color:var(--success)">1,820</div><div class="sc-label">Calories Today</div></div>
+          <div class="stat-card"><div class="sc-icon">🥩</div><div class="sc-value" style="color:var(--accent2)">142g</div><div class="sc-label">Protein</div></div>
+          <div class="stat-card"><div class="sc-icon">🌾</div><div class="sc-value" style="color:var(--accent)">210g</div><div class="sc-label">Carbs</div></div>
+          <div class="stat-card"><div class="sc-icon">🥑</div><div class="sc-value" style="color:#c084fc">62g</div><div class="sc-label">Fats</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Today's Meals</h3><button class="btn-solid">+ Log Meal</button></div>
+          <table class="workout-table">
+            <thead><tr><th>Meal</th><th>Food</th><th>Calories</th><th>Protein</th><th>Time</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Breakfast</strong></td><td>Oatmeal + Banana + Protein Shake</td><td>540 kcal</td><td>38g</td><td>7:30 AM</td></tr>
+              <tr><td><strong>Lunch</strong></td><td>Grilled Chicken Salad + Brown Rice</td><td>680 kcal</td><td>52g</td><td>12:30 PM</td></tr>
+              <tr><td><strong>Snack</strong></td><td>Greek Yogurt + Almonds</td><td>280 kcal</td><td>22g</td><td>3:30 PM</td></tr>
+              <tr><td><strong>Dinner</strong></td><td>Salmon + Sweet Potato + Broccoli</td><td>620 kcal</td><td>44g</td><td>7:00 PM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Progress Section -->
+      <div id="section-progress" style="display:none;">
+        <div class="stats-row">
+          <div class="stat-card"><div class="sc-icon">⚖️</div><div class="sc-value" style="color:var(--accent)">74.2 kg</div><div class="sc-label">Current Weight</div><div class="sc-change up">↓ 2.3kg total</div></div>
+          <div class="stat-card"><div class="sc-icon">💪</div><div class="sc-value" style="color:var(--success)">+18%</div><div class="sc-label">Strength Gain</div><div class="sc-change up">Since start</div></div>
+          <div class="stat-card"><div class="sc-icon">🏃</div><div class="sc-value" style="color:var(--accent2)">5:42</div><div class="sc-label">Best Pace /km</div><div class="sc-change up">↑ 15 sec faster</div></div>
+          <div class="stat-card"><div class="sc-icon">📏</div><div class="sc-value" style="color:#c084fc">82 cm</div><div class="sc-label">Waist</div><div class="sc-change up">↓ 4cm total</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Weight Progress (Last 8 Weeks)</h3></div>
+          <div style="padding:20px 0;">
+            <svg viewBox="0 0 600 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f0f244" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#f0f244" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,120 C60,110 100,90 160,85 C220,80 260,88 320,75 C380,62 420,55 480,48 C520,44 560,42 600,40" fill="none" stroke="#f0f244" stroke-width="2.5"/>
+              <path d="M0,120 C60,110 100,90 160,85 C220,80 260,88 320,75 C380,62 420,55 480,48 C520,44 560,42 600,40 L600,150 L0,150 Z" fill="url(#lineGrad)"/>
+              <circle cx="0" cy="120" r="4" fill="#f0f244"/>
+              <circle cx="80" cy="100" r="4" fill="#f0f244"/>
+              <circle cx="160" cy="85" r="4" fill="#f0f244"/>
+              <circle cx="240" cy="82" r="4" fill="#f0f244"/>
+              <circle cx="320" cy="75" r="4" fill="#f0f244"/>
+              <circle cx="400" cy="58" r="4" fill="#f0f244"/>
+              <circle cx="480" cy="48" r="4" fill="#f0f244"/>
+              <circle cx="560" cy="42" r="4" fill="#f0f244"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Goals Section -->
+      <div id="section-goals" style="display:none;">
+        <div class="card">
+          <div class="card-header"><h3>My Goals</h3><button class="btn-solid">+ Add Goal</button></div>
+          <div style="display:flex; flex-direction:column; gap:18px; margin-top:8px;">
+            <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <div><strong style="font-size:15px;">Lose 5 kg</strong><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Target: Sep 1, 2025</div></div>
+                <span class="tag strength">On Track</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill" style="width:60%"></div></div>
+              <div style="text-align:right;font-size:12px;color:var(--text-secondary);margin-top:6px;">3kg / 5kg</div>
+            </div>
+            <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <div><strong style="font-size:15px;">Run a 10K Race</strong><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Target: Aug 15, 2025</div></div>
+                <span class="tag cardio">In Progress</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill orange" style="width:75%"></div></div>
+              <div style="text-align:right;font-size:12px;color:var(--text-secondary);margin-top:6px;">7.5km / 10km best</div>
+            </div>
+            <div style="background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;padding:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <div><strong style="font-size:15px;">Bench Press 100kg</strong><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Target: Oct 1, 2025</div></div>
+                <span class="tag yoga">Ahead</span>
+              </div>
+              <div class="goal-bar"><div class="goal-fill green" style="width:88%"></div></div>
+              <div style="text-align:right;font-size:12px;color:var(--text-secondary);margin-top:6px;">88kg / 100kg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule / Settings placeholders -->
+      <div id="section-schedule" style="display:none;">
+        <div class="card"><div class="card-header"><h3>Weekly Schedule</h3></div>
+          <p style="color:var(--text-secondary); padding:30px 0; text-align:center;">📅 Your training schedule will appear here.</p>
+        </div>
+      </div>
+      <div id="section-settings" style="display:none;">
+        <div class="card"><div class="card-header"><h3>Account Settings</h3></div>
+          <div style="display:flex; flex-direction:column; gap:18px; max-width:460px; margin-top:8px;">
+            <div class="form-group"><label>Display Name</label><input type="text" value="Alex Johnson"/></div>
+            <div class="form-group"><label>Email</label><input type="email" value="alex@example.com"/></div>
+            <div class="form-group"><label>Fitness Level</label>
+              <select><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select>
+            </div>
+            <div class="form-group"><label>Unit System</label>
+              <select><option>Metric (kg, km)</option><option>Imperial (lbs, miles)</option></select>
+            </div>
+            <button class="btn-solid" style="width:fit-content;">Save Changes</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Log Workout Modal -->
+  <div id="logModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:200; align-items:center; justify-content:center;">
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:36px;width:100%;max-width:440px;margin:20px; animation:fadeUp 0.3s ease;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <h2 style="font-family:var(--font-display);font-size:28px;letter-spacing:1px;">LOG WORKOUT</h2>
+        <button onclick="closeLogModal()" style="background:none;border:none;color:var(--text-secondary);font-size:22px;cursor:pointer;">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="form-group"><label>Workout Name</label><input type="text" placeholder="e.g. Chest & Triceps"/></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="form-group"><label>Type</label>
+            <select><option>Strength</option><option>Cardio</option><option>HIIT</option><option>Yoga</option><option>Other</option></select>
+          </div>
+          <div class="form-group"><label>Duration (min)</label><input type="number" placeholder="45"/></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="form-group"><label>Calories</label><input type="number" placeholder="350"/></div>
+          <div class="form-group"><label>Intensity</label>
+            <select><option>Low</option><option selected>Medium</option><option>High</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Notes</label><input type="text" placeholder="Optional notes…"/></div>
+        <button class="btn-auth" onclick="saveWorkout()">Save Workout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✅ Workout saved successfully!</div>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
